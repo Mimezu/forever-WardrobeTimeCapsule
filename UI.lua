@@ -172,7 +172,7 @@ function ns:Refresh(force)
     f.underneath:SetShown(entry ~= nil)
     f.underneath:SetEnabled(transmogged)
     f.underneath:SetText(transmogged and self.showReal and "Show transmog" or "Show real gear")
-    f.lookMode:SetText(not transmogged and "No transmog recorded" or
+    f.lookMode:SetText(not entry and "" or not transmogged and "No transmog recorded" or
         self.showReal and "Real gear (under the transmog)" or
         entry.outfit and entry.outfit.name and entry.outfit.name ~= "" and ("Outfit: " .. entry.outfit.name) or "Transmog as worn")
     for i, icon in ipairs(f.items) do
@@ -303,9 +303,11 @@ function ns:Build()
     UISpecialFrames[#UISpecialFrames + 1] = "WardrobeTimeCapsuleFrame"
     f.count = Label(f, "", 24, -49, "GameFontHighlightSmall")
     Button(f, "Save this look", 140, 626, -40, function()
+        -- (a failed save keeps the range shown: the list and Previous / Next agree)
+        local filter = ns.filter
         ns.filter = nil
         local entry, err = ns:Capture(false)
-        if entry then ns:Edit() else ns:Print(err) end
+        if entry then ns:Edit() else ns.filter = filter; ns:Print(err) end
     end)
     Label(f, "LEVEL", 24, -78, "GameFontNormalSmall")
     local ranges = {"All", "1-10", "11-20", "21-30", "31-40", "41-50", "51-60"}
