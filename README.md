@@ -34,4 +34,8 @@ Saved looks are equipment snapshots, not screenshots. Face and body use your cur
 
 From the client root, `lua5.1 Interface/AddOns/WardrobeTimeCapsule/tests/Behavior.lua`.
 
+## Changes
+
+- 1.3.2: a failed save keeps its range; Remove confirm timer fix; lighter pet preview events; "1 memory".
+
 [Details](docs/DETAILS.md)
