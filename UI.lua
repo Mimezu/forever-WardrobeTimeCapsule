@@ -151,7 +151,7 @@ function ns:Refresh(force)
     end
     self.listOffset = offset
     self.listEntries = entries
-    f.count:SetText(self.album.name .. "'s journey  |  " .. #self.album.entries .. " memories")
+    f.count:SetText(self.album.name .. "'s journey  |  " .. #self.album.entries .. (#self.album.entries == 1 and " memory" or " memories"))
     f.page:SetText(#entries > 0 and (selectedIndex .. " / " .. #entries) or "Your first page awaits")
     f.auto:SetChecked(self.album.auto)
     for _, button in ipairs(f.filters) do button:SetEnabled(button.filter ~= self.filter) end
