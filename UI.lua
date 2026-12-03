@@ -494,8 +494,11 @@ function ns:Build()
         if ns.removeArmed ~= entry.id then
             ns.removeArmed = entry.id
             self:SetText("|cffff8040Confirm?|r")
+            -- (only this arming's timer disarms: re-arming the same memory gets its full 3 s)
+            local token = (ns.removeToken or 0) + 1
+            ns.removeToken = token
             C_Timer.After(3, function()
-                if ns.removeArmed == entry.id then ns.removeArmed = nil; self:SetText("Remove") end
+                if ns.removeToken == token and ns.removeArmed == entry.id then ns.removeArmed = nil; self:SetText("Remove") end
             end)
             return
         end
