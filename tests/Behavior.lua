@@ -185,6 +185,7 @@ for method in ("SetPoint SetSize SetFrameStrata SetClampedToScreen EnableMouse S
     "SetFocus SetScrollChild SetVerticalScroll ClearModel SetUnit Undress TryOn SetPortraitZoom"):gmatch("%S+") do F[method]=noop end
 function F:SetScript(event, fn) assert(self.kind ~= "FontString"); self.scripts[event]=fn end
 function F:RegisterEvent(event) self.events=self.events or {};self.events[event]=true end
+function F:RegisterUnitEvent(event) self.events=self.events or {};self.events[event]=true end
 function F:SetUnit(unit) self.unit=unit end
 function F:ClearModel() self.unit=nil end
 function F:SetSize(w,h) self.width,self.height=w,h end
