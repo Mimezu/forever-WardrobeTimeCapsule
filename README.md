@@ -36,6 +36,7 @@ From the client root, `lua5.1 Interface/AddOns/WardrobeTimeCapsule/tests/Behavio
 
 ## Changes
 
+- 1.3.3: a new album takes level-up saving from the last choice made on any character.
 - 1.3.2: a failed save keeps its range; Remove confirm timer fix; lighter pet preview events; "1 memory".
 
 [Details](docs/DETAILS.md)

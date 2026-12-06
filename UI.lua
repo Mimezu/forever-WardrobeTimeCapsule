@@ -509,7 +509,7 @@ function ns:Build()
     f.auto = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
     f.auto:SetSize(20, 20); f.auto:SetPoint("TOPLEFT", 22, -715)
     Label(f, "Save a look on each level up", 46, -720, "GameFontHighlightSmall")
-    f.auto:SetScript("OnClick", function(self) ns.album.auto = self:GetChecked() and true or false end)
+    f.auto:SetScript("OnClick", function(self) ns:SetAuto(self:GetChecked()) end)
     f:SetScript("OnShow", function() ns.showReal = false; ns:SelectLatest(); ns:Refresh(true) end)
     f:SetScript("OnHide", function()
         if ns.editor then ns.editor:Hide() end

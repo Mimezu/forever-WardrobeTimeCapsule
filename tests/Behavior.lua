@@ -55,6 +55,21 @@ assert(ns.album == oldAlbum and #ns.album.entries == 3, "Initialization must pre
 guid = "Player-B"
 ns:Initialize()
 assert(#ns.album.entries == 0 and ns.album ~= oldAlbum, "Albums must be isolated by character")
+-- A new album takes level-up saving from the last choice made on any character.
+ns:SetAuto(false)
+assert(ns.album.auto == false and ns.db.autoDefault == false, "The choice is kept account-wide")
+local albumB = ns.album
+guid = "Player-C"
+ns:Initialize()
+assert(ns.album.auto == false and #ns.album.entries == 0, "A new album starts with the last choice, no looks copied")
+ns:SetAuto(true)
+guid = "Player-D"
+ns:Initialize()
+assert(ns.album.auto == true, "A later choice is the new default")
+guid = "Player-B"
+ns:Initialize()
+assert(ns.album == albumB and albumB.auto == false, "An existing album keeps its own choice")
+ns.album.auto = true
 level = 60
 assert(ns:Capture(false))
 level = 61

@@ -15,12 +15,22 @@ function ns:Initialize()
     self.db = db.forever
     local guid = UnitGUID("player")
     if not guid then return false end
-    -- New albums (fresh character or new install) save a look on each level up by default;
-    -- an existing album keeps its own choice.
-    self.db.characters[guid] = self.db.characters[guid] or {entries = {}, auto = true}
+    -- New albums (fresh character or new install) save a look on each level up as the last
+    -- choice made on any character says (autoDefault, account-wide; on when none was made);
+    -- an existing album keeps its own choice. Albums are keyed by GUID: nothing is copied.
+    if not self.db.characters[guid] then
+        self.db.characters[guid] = {entries = {}, auto = self.db.autoDefault ~= false}
+    end
     self.album = self.db.characters[guid]
     self.album.name = UnitName("player")
     return true
+end
+
+-- Level-up saving for this album; the choice is also the default for new albums.
+function ns:SetAuto(on)
+    on = on and true or false
+    if self.album then self.album.auto = on end
+    if self.db then self.db.autoDefault = on end
 end
 
 -- Transmog appearance actually shown in a slot, or nil when the slot shows its real item.
