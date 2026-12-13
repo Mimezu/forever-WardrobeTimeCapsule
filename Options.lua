@@ -257,7 +257,8 @@ function ns:RegisterSettings()
     open:SetSize(140, 26); open:SetPoint("TOPLEFT", heading, "BOTTOMLEFT", 0, -14)
     open:SetText("Open")
     open:SetScript("OnClick", function()
-        if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+        local gamepad = InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled()
+        if not gamepad and SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
         ns:Open()
     end)
     panel.open = open
